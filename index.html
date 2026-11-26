@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown Verification Test</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Website Verification</h1>
+
+        <p class="notice">
+            Fictional browser security simulation.
+            No personal information is required.
+        </p>
+
+        <h2>Verification in Progress</h2>
+
+        <p>Please wait while the demonstration completes.</p>
+
+        <div id="timer">10</div>
+
+        <p>Automatic navigation in <span id="seconds">10</span> seconds</p>
+
+        <p id="status">Verification process started...</p>
+    </div>
+
+    <script>
+        let remaining = 10;
+
+        const timer = document.getElementById("timer");
+        const seconds = document.getElementById("seconds");
+        const status = document.getElementById("status");
+
+        const countdown = setInterval(function () {
+            remaining--;
+
+            timer.textContent = remaining;
+            seconds.textContent = remaining;
+
+            if (remaining <= 0) {
+                clearInterval(countdown);
+
+                status.textContent = "Countdown completed. Navigating...";
+
+                window.location.href = "completed.html";
+            }
+        }, 1000);
+    </script>
+
+</body>
+</html>
